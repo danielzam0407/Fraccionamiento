@@ -15,8 +15,8 @@ export default registerAs(
     password: process.env.DATABASE_PASSWORD ?? 'fraccionamiento',
     database: process.env.DATABASE_NAME ?? 'fraccionamiento',
     entities: [User, House, Visit, AccessLog],
-    // synchronize solo para desarrollo local; usar migraciones en producción
-    synchronize: process.env.NODE_ENV !== 'production',
+    migrations: [__dirname + '/../migrations/*.{ts,js}'],
+    synchronize: false,
     logging: process.env.NODE_ENV === 'development',
   }),
 );

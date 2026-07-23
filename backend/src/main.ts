@@ -13,7 +13,11 @@ async function bootstrap() {
     }),
   );
 
-  app.enableCors();
+  const corsOrigins = (process.env.CORS_ORIGINS ?? '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  app.enableCors({ origin: corsOrigins.length > 0 ? corsOrigins : false });
   app.setGlobalPrefix('api');
 
   const port = process.env.PORT ?? 3000;

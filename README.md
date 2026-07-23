@@ -37,12 +37,28 @@ Levanta PostgreSQL (puerto 5432) y Redis (puerto 6379).
 
 ```bash
 cd backend
-cp .env.example .env
+cp .env.example .env      # y completa JWT_SECRET con un valor propio (ver abajo)
 npm install
+npm run migration:run     # crea el esquema en la base de datos
 npm run start:dev
 ```
 
-API disponible en `http://localhost:3000`.
+API disponible en `http://localhost:3000/api`.
+
+Genera un `JWT_SECRET` propio antes de arrancar, por ejemplo:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('base64'))"
+```
+
+#### Migraciones
+
+El esquema se maneja con migraciones de TypeORM (`synchronize` está desactivado). Al cambiar una entidad:
+
+```bash
+npm run migration:generate -- src/migrations/NombreDelCambio
+npm run migration:run
+```
 
 ### 3. Panel de administración
 
