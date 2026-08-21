@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/*
+ * Los colores viven aquí y en ningún otro lado.
+ *
+ * Cada pantalla usa `bg-surface`, `text-muted`, `border-line`, no un
+ * `neutral-200` suelto: cambiar la marca —o revender esto con los colores de un
+ * cliente— es tocar este bloque y nada más.
+ */
+:root {
+  --canvas: oklch(98.5% 0.002 250);
+  --surface: oklch(100% 0 0);
+  --surface-2: oklch(96.8% 0.003 250);
+  --line: oklch(91% 0.005 250);
+  --ink: oklch(21% 0.01 250);
+  --muted: oklch(52% 0.012 250);
+  --accent: oklch(55% 0.16 255);
+  --accent-ink: oklch(99% 0 0);
+  --ok: oklch(58% 0.13 155);
+  --warn: oklch(68% 0.14 75);
+  --danger: oklch(58% 0.18 25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: oklch(17% 0.008 250);
+    --surface: oklch(21% 0.009 250);
+    --surface-2: oklch(25% 0.01 250);
+    --line: oklch(31% 0.012 250);
+    --ink: oklch(96% 0.003 250);
+    --muted: oklch(70% 0.012 250);
+    --accent: oklch(70% 0.14 255);
+    --accent-ink: oklch(18% 0.01 250);
+    --ok: oklch(72% 0.13 155);
+    --warn: oklch(78% 0.13 75);
+    --danger: oklch(70% 0.16 25);
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/*
+ * Ojo con esto: la plantilla de `create-next-app` deja aquí un
+ * `font-family: Arial` que pisa la tipografía cargada en el layout. Se ve
+ * "casi bien" y por eso nadie lo nota; la fuente que se pagó en descargar
+ * nunca se usa.
+ */
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* El foco se ve siempre. Quitarlo rompe la navegación con teclado. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Respeta a quien pidió menos movimiento en su sistema. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes pulso {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.pulso {
+  animation: pulso 1.4s ease-in-out infinite;
+}

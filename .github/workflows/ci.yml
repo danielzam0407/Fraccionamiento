@@ -1,0 +1,51 @@
+name: Verificar
+
+# Nada se enseña sin haber pasado por aquí. Corre en cada push y en cada PR:
+# si esto está en rojo, la vista previa de Vercel no se comparte.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  # Un push nuevo cancela la corrida anterior de la misma rama: no tiene caso
+  # gastar minutos verificando código que ya se reemplazó.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.0"
+
+      - name: Instalar dependencias
+        run: bun install --frozen-lockfile
+
+      # `convex/_generated/` sí se versiona en este repo, a propósito: así CI no
+      # necesita un deployment de Convex para compilar, y un clon recién hecho
+      # no arranca con cincuenta errores de tipos que no son errores. La regla
+      # que lo acompaña: si tocas `convex/schema.ts`, corre `bunx convex codegen`
+      # y commitea lo que cambió.
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Tipos
+        run: bun run typecheck
+
+      - name: Pruebas
+        run: bun run test
+
+      - name: Build
+        run: bun run build
+        env:
+          # Valores de mentiras: el build no llama a nadie, solo necesita que
+          # las variables existan. Las de verdad viven en Vercel.
+          NEXT_PUBLIC_CONVEX_URL: https://ejemplo.convex.cloud
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_ci
+          CLERK_SECRET_KEY: sk_test_ci

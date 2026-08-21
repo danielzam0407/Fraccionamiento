@@ -1,13 +1,49 @@
-node_modules/
-dist/
-build/
-.next/
-.env
-*.log
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
 .DS_Store
-ios/Pods/
-android/.gradle/
-android/app/build/
-.expo/
-coverage/
-.claude/
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# El ejemplo sí se versiona: es la plantilla, no tiene secretos.
+!.env.example
+.clerk/
+
+# Ajustes personales de Claude Code: settings.json (de equipo) sí se versiona,
+# settings.local.json (por máquina) no.
+.claude/settings.local.json

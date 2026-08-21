@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(bun run lint)",
+      "Bash(bun run typecheck)",
+      "Bash(bun run test)",
+      "Bash(bun run test:watch)",
+      "Bash(bun run verificar)",
+      "Bash(bun run build)",
+      "Bash(bunx convex codegen)",
+      "Bash(bunx vitest run:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Read(./.env.local)",
+      "Read(./.clerk/**)",
+      "Bash(bunx convex env set:*)",
+      "Bash(bunx convex deploy:*)"
+    ]
+  }
+}
